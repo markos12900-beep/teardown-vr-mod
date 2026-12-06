@@ -1,0 +1,66 @@
+name: Bug report
+description: Something does not work in VR
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please attach teardown_vr.log - it is in your Teardown folder, next to teardown.exe.
+        Warped, stretched or doubled picture? First turn off Barrel distortion and Depth of field in Options > Graphics.
+  - type: input
+    id: version
+    attributes:
+      label: Mod version
+      placeholder: "0.23"
+    validations:
+      required: true
+  - type: dropdown
+    id: headset
+    attributes:
+      label: Headset
+      options: ["Quest 3", "Quest 3S", "Quest 2", "Quest Pro", "Rift / Rift S", "Pico 4", "Valve Index", "HTC Vive", "Windows Mixed Reality", "Other"]
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How is the headset connected?
+      options: ["Steam Link", "Air Link", "Link cable", "Virtual Desktop", "ALVR", "Cable to the PC (DisplayPort / USB)", "Other"]
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: OpenXR runtime
+      options: ["SteamVR", "Meta Horizon Link (Oculus)", "Virtual Desktop (VDXR)", "Windows Mixed Reality", "I do not know", "Other"]
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce (optional)
+  - type: textarea
+    id: log
+    attributes:
+      label: teardown_vr.log
+      description: Drag the file from your Teardown folder into this box.
+    validations:
+      required: true
+  - type: checkboxes
+    id: options
+    attributes:
+      label: Game options
+      options:
+        - label: I turned off Barrel distortion and Depth of field
